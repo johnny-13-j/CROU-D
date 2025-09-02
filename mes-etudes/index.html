@@ -1,0 +1,347 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Espace Étudiant - Université ujlog</title>
+    <style>
+        /* Reset et styles de base */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: #e8f5e9; /* vert très clair */
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* En-tête */
+        header {
+            background-color: #81c784; /* vert clair */
+            color: white;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo img {
+            height: 50px;
+            margin-right: 15px;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+        }
+
+        .user-info img {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            margin-right: 10px;
+        }
+
+        /* Navigation principale */
+        nav {
+            background-color: #a5d6a7; /* vert plus clair */
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+        }
+
+        nav ul li a {
+            color: #2e7d32;
+            text-decoration: none;
+            padding: 1rem 1.5rem;
+            display: block;
+            transition: background-color 0.3s;
+        }
+
+        nav ul li a:hover {
+            background-color: #c8e6c9; /* vert très clair */
+        }
+
+        /* Contenu principal */
+        .container {
+            display: flex;
+            min-height: calc(100vh - 140px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 250px;
+            background-color: #c8e6c9; /* vert très clair */
+            padding: 1.5rem;
+            border-right: 1px solid #b2dfdb;
+            overflow-y: auto;
+            max-height: 80vh;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 1rem;
+            color: #2e7d32;
+            border-bottom: 1px solid #a5d6a7;
+            padding-bottom: 0.5rem;
+        }
+
+        .sidebar ul {
+            list-style: none;
+        }
+
+        .sidebar ul li a {
+            display: block;
+            padding: 0.5rem 0;
+            color: #388e3c;
+            text-decoration: none;
+            transition: color 0.3s;
+            
+        }
+
+        .sidebar ul li a:hover {
+            color: #1b5e20;
+        }
+
+        /* Main content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            background-color: #f1f8e9; /* vert très très clair */
+        }
+
+        .welcome-banner {
+            background-color: #a5d6a7; /* vert clair */
+            color: #1b5e20;
+            padding: 1.5rem;
+            border-radius: 5px;
+            margin-bottom: 2rem;
+        }
+
+        .dashboard-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .card {
+            background-color: #e8f5e9; /* vert très clair */
+            border-radius: 5px;
+            box-shadow: 0 2px 5px rgba(44, 62, 80, 0.05);
+            padding: 1.5rem;
+            transition: transform 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 15px rgba(44, 62, 80, 0.10);
+        }
+
+        .card h3 {
+            color: #388e3c;
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+        }
+
+        .card h3 i {
+            margin-right: 10px;
+            color: #43a047;
+        }
+
+        .card p {
+            color: #388e3c;
+        }
+
+        .card .btn {
+            display: inline-block;
+            background-color: #66bb6a;
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 3px;
+            text-decoration: none;
+            margin-top: 1rem;
+            transition: background-color 0.3s;
+        }
+
+        .card .btn:hover {
+            background-color: #388e3c;
+        }
+
+        /* Pied de page */
+        footer {
+            background-color: #81c784;
+            color: white;
+            text-align: center;
+            padding: 1rem;
+            font-size: 0.9rem;
+        }
+
+        /* Profil étudiant */
+        .student-profile {
+            background: #e8f5e9;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: 2rem auto;
+            box-shadow: 0 2px 8px rgba(16, 69, 122, 0.08);
+            padding: 2rem;
+        }
+
+        .student-profile img {
+            border-radius: 50%;
+            border: 3px solid #81c784;
+            margin-bottom: 1rem;
+        }
+
+        .student-profile h2 {
+            color: #2e7d32;
+            margin-bottom: 0.5rem;
+        }
+
+        .student-profile ul {
+            list-style: none;
+            padding: 0;
+            color: #388e3c;
+            font-size: 1.05rem;
+        }
+
+        .student-profile ul li {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+            }
+
+            .sidebar {
+                width: 100%;
+                border-right: none;
+                border-bottom: 1px solid #b2dfdb;
+            }
+
+            nav ul {
+                flex-direction: column;
+            }
+        }
+
+     
+    </style>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+
+<body>
+    <header>
+        <div class="logo" style="flex:1; justify-content: flex-end;">
+            <img src="https://via.placeholder.com/50x50" alt="Logo Université">
+            <h1 style="text-transform: uppercase; font-size: 2.5rem; margin: 0; letter-spacing: 2px; text-align: center; width: 100%;">
+                <i class="fas fa-user-graduate" style="margin-right:10px; color:#388e3c;"></i>ESPACE ÉTUDIANT
+            </h1>
+        </div>
+        <div class="user-info">
+            <img src="https://via.placeholder.com/40x40" alt="Photo de profil">
+            <span></span>
+        </div>
+    </header>
+   
+    <nav>
+        <ul>
+            <li><a href="#"><i class="fas fa-home"></i> Accueil</a></li>
+            <li style="margin-right: 30px; margin-left: 940px;"><a href="#"><i class="fas fa-envelope"></i> Messagerie</a></li>
+        </ul>
+    </nav>
+
+    <div class="container">
+        <aside class="sidebar" style="overflow-y: auto; max-height: 80vh;">
+            <h3><i class="fas fa-user-circle"></i> Mon compte</h3>
+            <ul>
+                <li><a href="student-profile.html"><i class="fas fa-id-card"></i> Profil</a></li>
+                <li><a href="motdepasse.html"><i class="fas fa-lock"></i> Mot de passe</a></li>
+            </ul>
+
+            <h3><i class="fas fa-calendar-check"></i> Rendez-vous</h3>
+            <ul>
+                
+                <li><a href="rdv/mes-rdv.html"><i class="fas fa-calendar-alt"></i>  prendre rendez-vous</a></li>
+                
+            </ul>
+           
+            <h3><i class="fas fa-graduation-cap"></i> Mes études</h3>
+            <ul>
+                
+                <li><a href="mes-etudes/documents.html"><i class="fas fa-file-pdf"></i> Documents</a></li>
+            </ul>
+           
+            <h3><i class="fas fa-university"></i> Université</h3>
+            <ul>
+                <li><a href="#"><i class="fas fa-info-circle"></i> Actualités</a></li>
+                <li><a href="#"><i class="fas fa-map-marker-alt"></i> Campus</a></li>
+                <li><a href="#"><i class="fas fa-question-circle"></i> Aide</a></li>
+            </ul>
+        </aside>
+       
+        <main class="main-content">
+            <div class="welcome-banner">
+                <h2>Bienvenue dans votre espace étudiant,  !</h2>
+                <p>Vous êtes inscrit en Licence Informatique - Année 2023/2024</p>
+            </div>
+           
+            <div class="dashboard-cards">
+                <div class="card">
+                    <h3><i class="fas fa-envelope"></i> Messagerie</h3>
+                    <p>2 nouveaux messages non lus</p>
+                    <p>Dernier message : Prof. Martin - Projet de fin d'année</p>
+                    <a href="#" class="btn">Accéder à la messagerie</a>
+                </div>
+               
+                <div class="card">
+                    <h3><i class="fas fa-file-download"></i> Documents à télécharger</h3>
+                    <p>Nouveau document disponible : Guide des stages</p>
+                    <p>Attestation de scolarité mise à jour</p>
+                    <a href="#" class="btn">Voir les documents</a>
+                </div>
+            </div>
+
+            <div class="student-profile" id="studentProfile" style="display:none;">
+                <div style="display:flex; align-items:center; flex-direction:column; margin-bottom:1.5rem;">
+                    <img src="https://via.placeholder.com/100x100" alt="Photo de profil" style="border-radius:50%; border:3px solid #81c784; margin-bottom:1rem;">
+                    <h2 style="color:#2e7d32; margin-bottom:0.5rem;">Jean Dupont</h2>
+                    <div style="color:#388e3c; font-size:1rem;">Matricule : 202312345</div>
+                </div>
+                <ul style="list-style:none; padding:0; color:#388e3c; font-size:1.05rem;">
+                    <li><strong>Prénom :</strong> Jean</li>
+                    <li><strong>Nom :</strong> Dupont</li>
+                    <li><strong>Date et lieu de naissance :</strong> 12/03/2002, Paris</li>
+                    <li><strong>Sexe :</strong> Masculin</li>
+                    <li><strong>Nationalité :</strong> Française</li>
+                    <li><strong>Adresse :</strong> 12 rue des Fleurs, 75000 Paris</li>
+                    <li><strong>Téléphone :</strong> 06 12 34 56 78</li>
+                    <li><strong>Email :</strong> jean.dupont@email.com</li>
+                    <li><strong>Filière / Département :</strong> Informatique</li>
+                    <li><strong>Niveau d’études :</strong> Licence 2</li>
+                    <li><strong>Année universitaire :</strong> 2023/2024</li>
+                    <li><strong>Statut :</strong> Inscrit</li>
+                    <li><strong>Date d’inscription :</strong> 01/09/2023</li>
+                </ul>
+            </div>
+        </main>
+    </div>
+   
+    <footer>
+        <p>© 2023 Université XYZ - Tous droits réservés</p>
+        <p><a href="#" style="color: #ecf0f1;">Mentions légales</a> | <a href="#" style="color: #ecf0f1;">Contact</a></p>
+    </footer>
+   
+   
